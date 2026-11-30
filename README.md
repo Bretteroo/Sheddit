@@ -51,6 +51,7 @@ Activate one filter for a taste of serenity, or _all of them_ for maximum levels
 <tr><td><img src="src/images/filters/trade-secret.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Trade&nbsp;Secret</td><td>Anyone who is something "by trade"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/pitchfork-patrol.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Pitchfork&nbsp;Patrol</td><td>Scolding like "not a good look" or "do better"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/armchair-attorney.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Armchair&nbsp;Attorney</td><td>Disgruntled rabble-rousers asking "Class action lawsuit, anyone?"</td><td>On</td></tr>
+<tr><td><img src="src/images/filters/paper-chase.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Paper&nbsp;Chase</td><td>Comments that say nothing but "Source?"</td><td>On</td></tr>
 <tr><th colspan="3" align="left"><br>Whole-post formulas</th></tr>
 <tr><td><img src="src/images/filters/teachable-moment.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Teachable&nbsp;Moment</td><td>"Here's what I learned" and "What I learned about X"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/origin-story.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Origin&nbsp;Story</td><td>Titles like "I got tired of X so I built Y"</td><td>On</td></tr>

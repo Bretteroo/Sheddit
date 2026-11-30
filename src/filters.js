@@ -226,6 +226,16 @@ const SHEDDIT_FILTERS = [
     test: (text) => LAWYER_PHRASES.some((re) => re.test(text)),
   },
   {
+    id: "paper-chase",
+    title: "Paper Chase",
+    description: 'Hides comments that say nothing but "Source?"',
+    enabledByDefault: true,
+    // Comments only (a post always has a title). Also "Sources?",
+    // "Source??", "Source pls", "Source please?", and "Sauce?".
+    test: (text, { title }) =>
+      !title && /^\s*(?:sources?|sauce)\s*(?:\?+|[.!]+|,?\s*(?:please|pls|plz)\s*[?.!]*)?\s*$/i.test(text),
+  },
+  {
     id: "sinkhole",
     title: "Sinkhole",
     description: 'Hides posts and comments containing "let that sink in".',
@@ -376,7 +386,7 @@ const SHEDDIT_GROUPS = [
   },
   {
     title: "Comment-section reflexes",
-    ids: ["pity-party", "trade-secret", "pitchfork-patrol", "armchair-attorney"],
+    ids: ["pity-party", "trade-secret", "pitchfork-patrol", "armchair-attorney", "paper-chase"],
   },
   {
     title: "Whole-post formulas",
