@@ -115,7 +115,8 @@ const SHEDDIT_FILTERS = [
     // punctuation, closing brackets, and quotes after the year are ignored.
     // A year that is part of a date ("November 04, 2026", "4 Nov 2026",
     // "11/04/2026", "November 2026") marks a dated thread, not a question,
-    // so it doesn't count.
+    // so it doesn't count, and neither does the end of a span of years
+    // ("from 1980 to 2025").
     test: (text, { title }) => {
       const m = title.trim().match(/\b(\d{4})[\s?!.)\]"'\u201d\u2019]*$/);
       if (!m) return false;
@@ -125,6 +126,9 @@ const SHEDDIT_FILTERS = [
         `(?:\\b${month}\\s+(?:\\d{1,2}(?:st|nd|rd|th)?,?\\s+)?|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${month},?\\s+|\\b\\d{1,2}[/.-]\\d{1,2}[/.-])$`,
         "i");
       if (dated.test(before)) return false;
+      // Nor does the end of a span of years ("from 1980 to 2025",
+      // "1980-2025", "between 1980 and 2025").
+      if (/\b\d{4}\s*(?:[-\u2013\u2014/]|to|through|thru|until|till|and)\s*$/i.test(before)) return false;
       const year = Number(m[1]);
       const now = new Date().getFullYear();
       return year >= now - 1 && year <= now + 2;
@@ -345,17 +349,25 @@ const PITCHFORK_PHRASES = [
   /\bthis\s+ain'?t\s+it\b/i,
 ];
 
-// Titles for Origin Story: being tired, sick, or fed up with something,
-// then a word that joins on what came of it (a comma, dash, "so", or
-// "and"), then making something: "I got tired of X so I built Y", "Sick
-// of X, made Y", "Fed up with X - so we launched Y", "Tired of X, so I
-// rebuilt Y", "Tired of X, so a friend built Y". The joining word
-// keeps out titles like "Tired of people who built X".
+// Titles for Origin Story: being tired, sick, or fed up with something
+// or with doing something ("annoyed uploading X"), disliking it ("I hate
+// X", "I can't stand X"), or a recurring snag ("kept losing X",
+// "couldn't find X"), then a word that joins on what came of it (a
+// comma, dash, "so", or "and"), then making something: "I got tired of X
+// so I built Y", "Sick of X, made Y", "Fed up with X - so we launched Y",
+// "Tired of X, so I rebuilt Y", "Tired of X, so a friend built Y", "We
+// kept losing X, so I made Y". The joining word keeps out titles like
+// "Tired of people who built X", and "made it" or "made me" with no
+// thing made after it ("kept trying and made it to the finals", "and
+// made me laugh") doesn't count, while "made us an app" does. Nor do
+// "made fun", "made sure", and the like, or "started" before a word
+// ending in -ing ("I hate Mondays and started crying").
 const ORIGIN_STORY = new RegExp(
-  String.raw`\b(?:tired|sick(?:\s+and\s+tired)?|fed\s+up|frustrated|annoyed|bored)\s+(?:of|with)\s+.+?` +
+  String.raw`\b(?:(?:tired|sick(?:\s+and\s+tired)?|fed\s+up|frustrated|annoyed|bored)\s+(?:of|with|by|[a-z]+ing)|kept\s+[a-z]+ing|could(?:n['\u2019]?t|\s+not)\s+find|dislike[sd]?|hate[sd]?|(?:can|could)(?:n['\u2019]?t|\s+not)\s+stand)\s+.+?` +
   String.raw`(?:\s*[,.:;\u2013\u2014-]\s*(?:so\s+|and\s+)?|\s+(?:so|and)\s+)` +
   String.raw`(?:(?:i|we|(?:a|my|our)\s+[\w'\u2019]+(?:\s+and\s+i)?)\s+)?(?:just\s+|finally\s+|ended\s+up\s+|decided\s+to\s+)?` +
-  String.raw`(?:(?:re-?)?(?:built|build|made|make|created|create|wrote|write|coded|code|designed|design|developed|develop)|shipped|ship|launched|launch|started|start|vibe[\s-]?coded)\b`,
+  String.raw`(?:(?:re-?)?(?:built|build|made|make|created|create|wrote|write|coded|code|designed|design|developed|develop)|shipped|ship|launched|launch|started|start|vibe[\s-]?coded)\b(?!(?<=made)\s+(?:it|me|us|him|her|them|you)\b(?!\s+(?:an?|the|my|our|this|one|some)\b))` +
+  String.raw`(?!(?<=made)\s+(?:fun|sure|sense|peace|friends|progress|money)\b)(?!(?<=start(?:ed)?)\s+[a-z]+ing\b)`,
   "i");
 
 // Phrases for Armchair Attorney. LAWSUIT matches "class action", "class
