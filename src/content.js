@@ -402,7 +402,8 @@
       position: absolute;
       overflow: hidden;
       pointer-events: none;
-      z-index: 4;
+      /* Under Reddit's fixed header (layer 4). */
+      z-index: 3;
     }
     .sheddit-haze {
       position: absolute;
@@ -584,7 +585,7 @@
        slide along with it. */
     /* Above the post, so the post's own backgrounds can't paint over the
        side edges. */
-    /* Under Reddit's fixed header (z-index 3), so nothing Sheddit draws
+    /* Under Reddit's fixed header (z-index 4), so nothing Sheddit draws
        for a post shows over it while scrolling. */
     .sheddit-rehide { position: relative; z-index: 2; }
     .sheddit-rehide-frame {
@@ -2572,9 +2573,32 @@
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
+      liftChat();
       scan();
     });
   });
+
+  // Reddit's chat window floats over the page on a layer below the veils
+  // (layer 3), so a veil drew over an open chat. Lift the chat above
+  // everything Sheddit draws: the first positioned element at or inside
+  // its host.
+  const CHAT_LAYER = 5;
+  function liftChat() {
+    for (const host of document.querySelectorAll("reddit-chat-host")) {
+      const queue = [host];
+      for (let i = 0; i < queue.length && i < 200; i++) {
+        const el = queue[i];
+        const cs = getComputedStyle(el);
+        if (cs.position !== "static") {
+          const z = parseInt(cs.zIndex, 10);
+          if (!(z >= CHAT_LAYER)) el.style.setProperty("z-index", String(CHAT_LAYER), "important");
+          break;
+        }
+        queue.push(...el.children);
+        if (el.shadowRoot) queue.push(...el.shadowRoot.children);
+      }
+    }
+  }
 
   // The toolbar popup asks the open tab what Sheddit has caught on it.
   function counts() {
@@ -2631,6 +2655,6 @@
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["post-title"],
+    attributeFilter: ["post-title", "data-chat-open"],
   });
 })();
