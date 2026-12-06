@@ -62,6 +62,13 @@ const SHEDDIT_FILTERS = [
     test: (text) => /(^|[\s([{"'.,!?;:])\/s(?=$|[\s)\]}"'.,!?;:])/i.test(text),
   },
   {
+    id: "drug-addict",
+    title: "Drug Addict",
+    description: 'Hides posts and comments containing "hopium" or "copium".',
+    enabledByDefault: true,
+    test: (text) => /\b(?:hop|cop)ium\b/i.test(text),
+  },
+  {
     id: "wrecking-ball",
     title: "Wrecking Ball",
     description: "Hides long posts and comments written as one giant paragraph.",
@@ -394,7 +401,7 @@ const SHEDDIT_GROUPS = [
   {
     title: "Stock phrases",
     ids: ["curiosity-killer", "candor-cutter", "shock-absorber", "storm-shelter", "pearl-clutcher",
-      "bingo-blackout", "sinkhole", "lie-detector", "sarcasm-sweeper"],
+      "bingo-blackout", "sinkhole", "lie-detector", "sarcasm-sweeper", "drug-addict"],
   },
   {
     title: "Comment-section reflexes",

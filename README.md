@@ -46,6 +46,7 @@ Activate one filter for a taste of serenity, or _all of them_ for maximum levels
 <tr><td><img src="src/images/filters/sinkhole.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Sinkhole</td><td>"let that sink in"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/lie-detector.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Lie&nbsp;Detector</td><td>"honest review" or "honest feedback"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/sarcasm-sweeper.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Sarcasm&nbsp;Sweeper</td><td>The "/s" sarcasm tag</td><td>On</td></tr>
+<tr><td><img src="src/images/filters/drug-addict.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Drug&nbsp;Addict</td><td>The words "hopium" and "copium"</td><td>On</td></tr>
 <tr><th colspan="3" align="left">Comment-section reflexes</th></tr>
 <tr><td><img src="src/images/filters/pity-party.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Pity&nbsp;Party</td><td>"I don't know why you're getting downvoted"</td><td>On</td></tr>
 <tr><td><img src="src/images/filters/trade-secret.svg" width="24" align="absmiddle" alt="">&nbsp;&nbsp;Trade&nbsp;Secret</td><td>Anyone who is something "by trade"</td><td>On</td></tr>
